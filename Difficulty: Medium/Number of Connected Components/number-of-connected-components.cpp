@@ -1,38 +1,35 @@
 class Solution {
-  public:
-    void dfs(int node, vector<vector<int>>& adj, vector<bool>& visited){
-        visited[node]= true;
-        
+public:
+    void dfs(int node, vector<int> adj[], vector<int>& vis){
+        vis[node]= 1;
+
         for(int neighbour: adj[node]){
-            if(!visited[neighbour]){
-                dfs(neighbour, adj, visited);
-            }
-            
+            if(!vis[neighbour]) 
+                dfs(neighbour, adj, vis);
         }
     }
-  
+
     int countConnected(int V, vector<vector<int>>& edges) {
-        // create adjacency list
-        vector<vector<int>> adj(V);
-        for(vector<int>& edge: edges){
+        vector<int> adj[V];
+
+        for(auto edge: edges){
             int u= edge[0];
             int v= edge[1];
-            
+
             adj[u].push_back(v);
             adj[v].push_back(u);
         }
-        
-        // step 2: visited array
-        vector<bool> visited(V, false);
-        int components =0;
-        
-        // start dfs from univisited node
-        for(int i=0; i< V; i++){
-            if(!visited[i]){
-                dfs(i, adj, visited);
-                components++;
+
+        vector<int> vis(V, 0);
+        int count= 0;
+
+        for(int i= 0; i< V; i++){
+            if(!vis[i]){
+                count++;
+                dfs(i, adj, vis);
             }
         }
-        return components;
+
+        return count;
     }
 };
